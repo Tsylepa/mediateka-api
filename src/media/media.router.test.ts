@@ -161,6 +161,79 @@ describe("GET /media", () => {
   });
 });
 
+describe("GET /media sorted by rating", () => {
+  async function listTitles(query: string): Promise<string[]> {
+    const res = await agent.get(`/media?${query}`);
+    expect(res.status).toBe(200);
+    const { items } = res.body as { items: { title: string }[] };
+    return items.map(({ title }) => title);
+  }
+
+  beforeEach(async () => {
+    const items = [
+      { title: "Older 3", status: "completed", rating: 3 },
+      { title: "Only 5", status: "completed", rating: 5 },
+      { title: "Planned", status: "planned" },
+      { title: "Newer 3", status: "completed", rating: 3 },
+      { title: "Completed unrated", status: "completed" },
+      { title: "Only 1", status: "completed", rating: 1 },
+    ];
+    for (const item of items) {
+      await agent.post("/media").send({ ...item, type: "book" });
+    }
+  });
+
+  it.each(["sort=rating", "sort=rating&order=desc"])(
+    "puts the highest ratings first and unrated items last for %s",
+    async (query) => {
+      expect(await listTitles(query)).toEqual([
+        "Only 5",
+        "Newer 3",
+        "Older 3",
+        "Only 1",
+        "Completed unrated",
+        "Planned",
+      ]);
+    },
+  );
+
+  it("puts the lowest ratings first and unrated items last for order=asc", async () => {
+    expect(await listTitles("sort=rating&order=asc")).toEqual([
+      "Only 1",
+      "Newer 3",
+      "Older 3",
+      "Only 5",
+      "Completed unrated",
+      "Planned",
+    ]);
+  });
+
+  it("sorts the whole filtered list before splitting it into pages", async () => {
+    const query = "sort=rating&status=completed&perPage=2";
+
+    expect(await listTitles(`${query}&page=1`)).toEqual(["Only 5", "Newer 3"]);
+    expect(await listTitles(`${query}&page=2`)).toEqual(["Older 3", "Only 1"]);
+    expect(await listTitles(`${query}&page=3`)).toEqual(["Completed unrated"]);
+  });
+
+  it("keeps the totals", async () => {
+    const res = await agent.get("/media?sort=rating&perPage=4");
+
+    expect(res.body).toMatchObject({ totalItems: 6, totalPages: 2 });
+  });
+
+  it.each([
+    ["sort=title", "sort"],
+    ["sort=rating&order=up", "order"],
+    ["order=desc", "order"],
+  ])("rejects %s with an error for %s", async (query, field) => {
+    const res = await agent.get(`/media?${query}`);
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty(["errors", field]);
+  });
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);

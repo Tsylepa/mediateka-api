@@ -10,7 +10,7 @@ This is a learning project with fictional data.
 
 - **Account:** register, log in, log out, get the current user.
 - **Items:** create, view, edit and delete an item. An item has a title, a type, a status, a rating and a completion date.
-- **List:** view items page by page, newest first, with an optional filter by status.
+- **List:** view items page by page, newest first or sorted by rating, with an optional filter by status.
 
 ## Business rules
 
@@ -19,6 +19,8 @@ This is a learning project with fictional data.
 - Each user is one person with one personal list, and sees only their own items.
 - A rating is a whole number from 1 to 5.
 - Only completed items have a rating.
+- The list can be sorted by rating, highest first (the default) or lowest first. Items without a rating come last in both directions. Items with the same rating go newest added first.
+- An unsupported sort field or direction, or a direction without sorting, gives an error.
 
 ### Taken from the code, not confirmed
 
@@ -54,7 +56,7 @@ Accounts:
 4. **Rating:** Must a completed item have one? Can users remove it and keep the item completed?
 5. **Statuses:** Are "dropped" and "on hold" needed? Is any change of status allowed?
 6. **Duplicates:** Can a list have two items with the same title and type?
-7. **List:** Which filters, sort orders, search or statistics are needed? Should an unknown query parameter give an error? It is ignored now.
+7. **List:** Which other filters and sort orders, search or statistics are needed? Should an unknown query parameter give an error? It is ignored now.
 8. **Deletion:** Is it permanent, or do users need to restore items?
 9. **Administrator:** Is this role needed? There are no roles now.
 10. **Accounts and limits:** Are the 7-day session, the 8-character password and the 100-character title intended? Are password recovery and account deletion needed?

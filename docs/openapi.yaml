@@ -188,7 +188,9 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns the user's items page by page, newest first.
+        Returns the user's items page by page, newest added first.
+
+        With `sort=rating`, the whole filtered list is sorted by rating and then split into pages. Items without a rating come last in both directions. Items with the same rating, and items without a rating, go newest added first.
 
         Unknown query parameters are ignored, without an error. For example, `?type=book` returns items of all types.
       security:
@@ -200,6 +202,21 @@ paths:
           schema:
             $ref: "#/components/schemas/MediaStatus"
           example: completed
+        - name: sort
+          in: query
+          description: Sort by this field. Without it, the newest added items come first.
+          schema:
+            type: string
+            enum: [rating]
+          example: rating
+        - name: order
+          in: query
+          description: |
+            The sort direction: `desc` puts the highest ratings first, `asc` the lowest. With `sort` but without `order`, the direction is `desc`. `order` without `sort` returns 400.
+          schema:
+            type: string
+            enum: [asc, desc]
+          example: desc
         - name: page
           in: query
           description: The page number. A page after the last one has no items.
