@@ -3,6 +3,7 @@
 ## Docs
 
 - `PRD.md`: what the product does, its business rules and its open questions. Read it before you add or change a feature, a validation limit, or anything about statuses, ratings, completion dates, sessions or access to items. If the task depends on an open question, ask the user.
+- `ROADMAP.md`: read it when you choose the next task, and when you start or finish a task from it.
 
 ## Reuse these
 
