@@ -188,11 +188,11 @@ paths:
       operationId: listMedia
       summary: List items
       description: |
-        Returns the user's items page by page, newest added first.
+        Returns the user's items page by page, newest added first. The `status` and `type` filters work together: an item must match both.
 
         With `sort=rating`, the whole filtered list is sorted by rating and then split into pages. Items without a rating come last in both directions. Items with the same rating, and items without a rating, go newest added first.
 
-        Unknown query parameters are ignored, without an error. For example, `?type=book` returns items of all types.
+        Unknown query parameters are ignored, without an error. For example, `?search=dune` returns all items, and so does `?Type=book`: only `type` in lower case is the type filter.
       security:
         - sessionCookie: []
       parameters:
@@ -202,6 +202,13 @@ paths:
           schema:
             $ref: "#/components/schemas/MediaStatus"
           example: completed
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. Case does not matter: `book`, `Book` and `BOOK` are the same. Without it, items of any type are returned. An unsupported, empty or repeated type, or a type with spaces around it, returns 400 with the list of supported types.
+          schema:
+            $ref: "#/components/schemas/MediaType"
+          example: book
         - name: sort
           in: query
           description: Sort by this field. Without it, the newest added items come first.
@@ -613,7 +620,7 @@ components:
           type: integer
         totalItems:
           type: integer
-          description: The number of items on all pages, after the status filter.
+          description: The number of items on all pages, after the status and type filters.
         totalPages:
           type: integer
           description: It is 0 if there are no items.

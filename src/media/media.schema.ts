@@ -4,6 +4,15 @@ import { MediaStatus, MediaType } from "../../generated/prisma/enums.ts";
 export const mediaTypeSchema = z.enum(MediaType);
 export const mediaStatusSchema = z.enum(MediaStatus);
 
+const typeFilterError = `Type must be one of: ${Object.values(MediaType).join(", ")}`;
+
+// Case does not matter for the type, but spaces do. A repeated parameter
+// arrives as an array and fails the string check with the same message.
+const typeFilterSchema = z
+  .string({ error: typeFilterError })
+  .toLowerCase()
+  .pipe(z.enum(MediaType, { error: typeFilterError }));
+
 const titleSchema = z.string().trim().min(1).max(100);
 
 export const ratingSchema = z.number().int().min(1).max(5);
@@ -31,6 +40,7 @@ export const updateMediaSchema = z
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: typeFilterSchema.optional(),
     sort: z.enum(["rating"]).optional(),
     // No default here: `order` without `sort` must be an error.
     order: z.enum(["asc", "desc"]).optional(),

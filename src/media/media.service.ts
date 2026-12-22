@@ -40,9 +40,9 @@ const newestFirst: Prisma.MediaItemOrderByWithRelationInput[] = [
 
 export async function list(
   userId: number,
-  { status, sort, order = "desc", page, perPage }: ListMediaQuery,
+  { status, type, sort, order = "desc", page, perPage }: ListMediaQuery,
 ): Promise<MediaPage> {
-  const where = { userId, status };
+  const where = { userId, status, type };
   const orderBy: Prisma.MediaItemOrderByWithRelationInput[] =
     sort === "rating"
       ? [{ rating: { sort: order, nulls: "last" } }, ...newestFirst]

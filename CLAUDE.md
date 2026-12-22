@@ -48,6 +48,6 @@ Work only on `main`: commit and push to it directly, without feature branches or
 - **Validated input:** `validate` replaces `req.body`, but puts the parsed query and params in `res.locals.query` and `res.locals.params`. `req.query` and `req.params` keep the raw strings.
 - **Item ownership:** put `userId` in the `where` of every media query. Another user's item must give the same 404 as a missing one.
 - **Completion state:** the database has no constraints on the rating range or on the link between status, rating and `completedAt`. Send every write of these fields through `applyCompletionRule`. `prisma/seed.ts` has its own copy of the rule: update both.
-- **Unknown fields:** body schemas are strict and return 400. `listMediaQuerySchema` is not strict: it drops unknown parameters, so `GET /media?type=book` returns all types.
+- **Unknown fields:** body schemas are strict and return 400. `listMediaQuerySchema` is not strict: it drops unknown parameters, so `GET /media?search=dune` returns all items.
 - **TypeScript without a build:** Node runs the `.ts` files directly. Import with the `.ts` extension, use `import type` for types, and use only erasable syntax (union types in place of `enum`, explicit fields in place of parameter properties).
 - **Generated client:** import Prisma types and enums from `generated/prisma/`, not from `@prisma/client`. Git ignores this directory; change `prisma/schema.prisma` instead.

@@ -10,7 +10,7 @@ This is a learning project with fictional data.
 
 - **Account:** register, log in, log out, get the current user.
 - **Items:** create, view, edit and delete an item. An item has a title, a type, a status, a rating and a completion date.
-- **List:** view items page by page, newest first or sorted by rating, with an optional filter by status.
+- **List:** view items page by page, newest first or sorted by rating, with optional filters by status and by type.
 
 ## Business rules
 
@@ -21,6 +21,8 @@ This is a learning project with fictional data.
 - Only completed items have a rating.
 - The list can be sorted by rating, highest first (the default) or lowest first. Items without a rating come last in both directions. Items with the same rating go newest added first.
 - An unsupported sort field or direction, or a direction without sorting, gives an error.
+- The list can be filtered by one type at a time. The type value is matched without regard to case; the parameter name is not. The type and status filters work together.
+- An unsupported, empty or repeated type, or a type with spaces around it, gives an error that lists the supported types.
 
 ### Taken from the code, not confirmed
 
